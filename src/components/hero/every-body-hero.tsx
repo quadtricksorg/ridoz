@@ -311,8 +311,6 @@ export function EveryBodyHero({ intro = false }: { intro?: boolean }) {
     }
   };
 
-  const slide = SLIDES[active]!;
-
   return (
     <section
       ref={sectionRef}
@@ -325,7 +323,8 @@ export function EveryBodyHero({ intro = false }: { intro?: boolean }) {
       onPointerCancel={() => (swipe.current = null)}
     >
       <style>{CSS}</style>
-      <h1 className="sr-only">RIDOZ innerwear — {slide.title}</h1>
+      {/* One stable page heading (slide titles are announced per slide below). */}
+      <h1 className="sr-only">RIDOZ – premium innerwear for men and women</h1>
 
       <div className="hero-enter-slides absolute inset-0">
       {SLIDES.map((s, i) => (

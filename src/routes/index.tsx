@@ -23,6 +23,7 @@ import { NewArrivals } from "@/components/new-arrivals/hanger-rail";
 import { EveryBodyHero } from "@/components/hero/every-body-hero";
 import { ClientsSection } from "@/components/clients/clients-section";
 import { CTA_TO_RAIL, goToRail } from "@/lib/shop-links";
+import { CONTACT, pageHead } from "@/lib/seo";
 import fabric768 from "@/assets/fabric-768.webp";
 import fabric1408 from "@/assets/fabric-1408.webp";
 
@@ -32,38 +33,19 @@ import { ProductShowcaseSlider } from "@/components/showcase/product-showcase-sl
 import { TrioBoxShowcase } from "@/components/showcase/trio-box-showcase";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "RIDOZ Style | Premium Innerwear & Loungewear" },
-      {
-        name: "description",
-        content:
-          "Seamless, breathable innerwear by RIDOZ. Bras, briefs, boxers, panties, vests and crew undershirts engineered for all-day comfort and confidence.",
-      },
-      { property: "og:title", content: "RIDOZ Style — Premium Innerwear & Loungewear" },
-      {
-        property: "og:description",
-        content: "Seamless support, all-day comfort. Engineered for performance, made for every day.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "/assets/brand/og-image.png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "RIDOZ Style | Premium Innerwear" },
-      {
-        name: "twitter:description",
-        content: "Seamless support, all-day comfort. Engineered for performance, made for every day.",
-      },
-      { name: "twitter:image", content: "/assets/brand/og-image.png" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "RIDOZ – Premium Men's & Women's Innerwear | Official Store",
+      description:
+        "Discover RIDOZ premium innerwear for men and women. Explore comfortable boxers, briefs, bras and panties designed for the perfect fit and everyday comfort.",
+      path: "/",
+    }),
   component: Index,
 });
 
-const PHONE = "+91 7510441075";
+const PHONE = CONTACT.phone;
 const TEL = `tel:${PHONE.replace(/\s/g, "")}`;
-const EMAIL = "sales@ridozstyle.com";
+const EMAIL = CONTACT.email;
 const INSTAGRAM_URL = "https://www.instagram.com/ridoz_style?utm_source=ig_web_button_share_sheet&obrf=ZDNlZDc0MzIxNw==";
 const MAPS_URL = "https://maps.app.goo.gl/dF8pQshLZfj1kH2E6";
 /** Gmail's web composer — what desktops open, and the fallback on phones. */
@@ -75,7 +57,7 @@ function openGmail(e: React.MouseEvent<HTMLAnchorElement>) {
   if (/Android/i.test(ua)) {
     e.preventDefault();
     // "intent:" (no //) → Android builds a clean "mailto:address"; "intent://" would give "mailto://address".
-    window.location.href = `intent:${EMAIL}#Intent;action=android.intent.action.SENDTO;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(GMAIL_WEB)};end`;
+    window.location.href = `intent:${EMAIL}#Intent;action=android.intent.actesnrSdozstyseheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(GMAIL_WEB)};end`;
   } else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
     e.preventDefault();
     // Gmail app not installed → the page stays visible, so fall back to web Gmail.
@@ -383,7 +365,7 @@ function Feature() {
             <motion.div aria-hidden animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }} className="absolute inset-0 rounded-full border border-dashed border-accent/50" />
             <motion.div aria-hidden animate={{ rotate: -360 }} transition={{ duration: 28, repeat: Infinity, ease: "linear" }} className="absolute inset-8 rounded-full border border-secondary-foreground/20" />
             <div aria-hidden className="absolute inset-14 rounded-full bg-primary/50 blur-2xl" />
-            <motion.img style={{ rotate, y }} src={trunk.image} srcSet={trunk.srcSet} sizes="245px" width={trunk.w} height={trunk.h} alt="Maroon trunk" loading="lazy" decoding="async" className="drop-product absolute inset-0 m-auto w-[68%]" />
+            <motion.img style={{ rotate, y }} src={trunk.image} srcSet={trunk.srcSet} sizes="245px" width={trunk.w} height={trunk.h} alt={`RIDOZ ${trunk.name}`} loading="lazy" decoding="async" className="drop-product absolute inset-0 m-auto w-[68%]" />
             {[
               { l: "Micro-modal", c: "left-0 top-[14%]", d: 0 },
               { l: "Anti-roll band", c: "bottom-[12%] right-0", d: 1.2 },
