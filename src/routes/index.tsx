@@ -15,13 +15,14 @@ import {
 } from "framer-motion";
 import { Phone, Menu, X, ArrowUpRight, Instagram, Mail, MapPin, Wind, Feather, ShieldCheck } from "lucide-react";
 import { Magnet } from "@/components/ui/magnetic";
-import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
+import { WhatsAppIcon, WhatsAppLogo } from "@/components/icons/whatsapp-icon";
 import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
 import { RandomLetterSwap } from "@/components/ui/random-letter-swap";
 import { productById } from "@/data/products";
 import { NewArrivals } from "@/components/new-arrivals/hanger-rail";
 import { EveryBodyHero } from "@/components/hero/every-body-hero";
 import { ClientsSection } from "@/components/clients/clients-section";
+import { AboutSection } from "@/components/about/about-section";
 import { CTA_TO_RAIL, goToRail } from "@/lib/shop-links";
 import { CONTACT, pageHead } from "@/lib/seo";
 import fabric768 from "@/assets/fabric-768.webp";
@@ -129,7 +130,7 @@ function Header({ intro = false }: { intro?: boolean }) {
     if (typeof window === "undefined") return false;
     return new URLSearchParams(window.location.search).has("menu");
   });
-  const links = ["Drop", "Designs", "Shop", "Clients", "Contact"];
+  const links = ["Drop", "Designs", "Shop", "About", "Clients", "Contact"];
   // Visible menu text; the keys above double as section ids (#drop, #designs, …).
   const navLabel = (l: string) => (l === "Drop" ? "Home" : l);
   const [activeSection, setActiveSection] = useState("Drop");
@@ -204,7 +205,7 @@ function Header({ intro = false }: { intro?: boolean }) {
           </motion.span>
           <BrandWordmark priority decorative sizes="83px" className="h-6" />
         </a>
-        <nav aria-label="Primary" className="hidden gap-5 text-sm font-medium md:flex lg:gap-8">
+        <nav aria-label="Primary" className="hidden gap-3.5 text-sm font-medium md:flex lg:gap-8">
           {links.map((l) => (
             <a
               key={l}
@@ -228,8 +229,8 @@ function Header({ intro = false }: { intro?: boolean }) {
         </nav>
         <div className="flex items-center gap-2">
           <Magnet className="hidden sm:inline-flex" strength={0.25}>
-            <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" title="Opens WhatsApp" className="btn-sweep inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors duration-300 hover:text-accent-foreground">
-              <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
+            <a href={WHATSAPP_ENQUIRY_URL} target="_blank" rel="noopener noreferrer" title="Opens WhatsApp" className="btn-sweep inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors duration-300 hover:text-accent-foreground">
+              <WhatsAppLogo className="h-[18px] w-[18px] shrink-0" />
               Chat with us
             </a>
           </Magnet>
@@ -272,7 +273,7 @@ function Header({ intro = false }: { intro?: boolean }) {
               title="Opens WhatsApp"
               className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary font-semibold text-primary-foreground shadow-sm transition-opacity active:opacity-90"
             >
-              <WhatsAppIcon className="h-[18px] w-[18px] shrink-0" />
+              <WhatsAppLogo className="h-[18px] w-[18px] shrink-0" />
               Chat with us
             </a>
           </motion.nav>
@@ -554,6 +555,7 @@ function Index() {
         <NewArrivals />
         <Feature />
         <Reviews />
+        <AboutSection />
         <ClientsSection partnerHref={WHATSAPP_ENQUIRY_URL} />
       </main>
       <Footer />
