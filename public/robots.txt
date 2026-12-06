@@ -1,14 +1,7 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# RIDOZ — https://ridozstyle.com/
 User-agent: *
 Allow: /
+# Internal brand-asset reference page, not meant for search results.
+Disallow: /view-assets.html
+
+Sitemap: https://ridozstyle.com/sitemap.xml

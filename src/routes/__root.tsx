@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { OG_IMAGE, SITE_JSON_LD, SITE_NAME } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -75,52 +76,38 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    // Site-wide defaults only — each route adds its own title, description and
+    // canonical via pageHead() (src/lib/seo.ts); child tags replace these by name.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RIDOZ Style | Premium Innerwear & Loungewear" },
-      {
-        name: "description",
-        content:
-          "Experience effortless luxury and comfort with RIDOZ Style. Precision-engineered premium innerwear, breathable fabrics, and all-day confidence.",
-      },
+      { title: SITE_NAME },
       { name: "theme-color", content: "#a51538" },
       { name: "msapplication-TileColor", content: "#a51538" },
+      { name: "application-name", content: SITE_NAME },
+      { name: "apple-mobile-web-app-title", content: SITE_NAME },
       // Open Graph
-      { property: "og:site_name", content: "RIDOZ Style" },
-      { property: "og:title", content: "RIDOZ Style | Premium Innerwear & Loungewear" },
-      {
-        property: "og:description",
-        content:
-          "Seamless support, all-day comfort. Engineered for performance, made for every day.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: "/assets/brand/og-image.png" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: OG_IMAGE },
       { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "RIDOZ Style Official Brand" },
-      // Twitter Card
+      { property: "og:image:alt", content: "RIDOZ premium innerwear logo" },
+      // X / Twitter card
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "RIDOZ Style | Premium Innerwear" },
-      {
-        name: "twitter:description",
-        content:
-          "Seamless support, all-day comfort. Engineered for performance, made for every day.",
-      },
-      { name: "twitter:image", content: "/assets/brand/og-image.png" },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      // Google search favicon & browser tab icons
+      // Favicons — Google Search uses a square icon that is a multiple of 48px.
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "icon", href: "/assets/brand/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "icon", href: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
-      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { rel: "icon", href: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -137,25 +124,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "RIDOZ Style",
-  alternateName: "RIDOZ",
-  url: "https://ridozstyle.com",
-  logo: "https://ridozstyle.com/assets/brand/ridoz-logo.png",
-  image: "https://ridozstyle.com/assets/brand/og-image.png",
-  description:
-    "Premium fashion innerwear brand engineered for everyday luxury, seamless support, and all-day comfort.",
-  telephone: "+91 7510441075",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91 7510441075",
-    contactType: "customer service",
-    areaServed: "IN",
-  },
-};
-
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -163,7 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
         />
       </head>
       <body>

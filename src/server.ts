@@ -44,8 +44,23 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/**
+ * One canonical host for search engines: www.ridozstyle.com → ridozstyle.com (301).
+ * Exact match only, so preview and deployment hosts are untouched.
+ */
+function canonicalHostRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  if (url.hostname !== "www.ridozstyle.com") return null;
+  url.hostname = "ridozstyle.com";
+  url.protocol = "https:";
+  url.port = "";
+  return Response.redirect(url.toString(), 301);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = canonicalHostRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

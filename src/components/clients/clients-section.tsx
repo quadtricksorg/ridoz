@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import {
   Anchor,
+  BadgeCheck,
   ArrowUpRight,
   MapPin,
   ShieldCheck,
@@ -37,10 +38,30 @@ const DUTY_FEATURES = [
   { icon: Truck, label: "On-time bulk supply" },
 ];
 
-const RETAIL = [
-  { icon: Store, title: "Innerwear stores", text: "Full size run, XS to XXL" },
-  { icon: ShoppingBag, title: "Textile showrooms", text: "Family clothing & textile shops" },
-  { icon: Shirt, title: "Men's & women's wear", text: "Paired with everyday fashion" },
+/**
+ * Customer counts — approximate, rounded down. TOTAL_CUSTOMERS should equal the
+ * sum of the split below; update both together.
+ */
+const TOTAL_CUSTOMERS = "125+";
+const CUSTOMER_SPLIT = [
+  {
+    icon: Store,
+    count: "65+",
+    title: "Retail stores",
+    text: "Innerwear stores & textile showrooms",
+  },
+  {
+    icon: ShoppingBag,
+    count: "40+",
+    title: "Local vendors",
+    text: "Neighbourhood shops & stockists",
+  },
+  {
+    icon: Truck,
+    count: "20+",
+    title: "Wholesale partners",
+    text: "Bulk supply, full size run XS to XXL",
+  },
 ];
 
 /** Subtle wave lines for the navy card (pure SVG, no image request). */
@@ -154,7 +175,10 @@ export function ClientsSection({ partnerHref }: { partnerHref: string }) {
 
           <ul className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-3.5 sm:flex-row sm:flex-wrap sm:gap-x-5 wide:mt-auto">
             {DUTY_FEATURES.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2 text-[13px] leading-snug text-white/85">
+              <li
+                key={label}
+                className="flex items-center gap-2 text-[13px] leading-snug text-white/85"
+              >
                 <Icon className="h-4 w-4 shrink-0 text-[#f1d9a3]" strokeWidth={1.8} />
                 {label}
               </li>
@@ -177,27 +201,63 @@ export function ClientsSection({ partnerHref }: { partnerHref: string }) {
           <h3 className="mt-1.5 font-display text-[1.65rem] font-bold leading-tight sm:text-[1.85rem]">
             Local shops, <span className="italic text-primary">everyday</span> trust
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            Quality that keeps customers coming back.
-          </p>
+          {/* Headline stat — filled banner with a periodic shine so it is seen first */}
+          <motion.p
+            initial={{ opacity: 0, scale: 0.94 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.6, delay: 0.15, ease }}
+            className="relative mt-3 flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-2 text-white shadow-[0_14px_30px_-16px_rgba(120,20,45,0.9)]"
+            style={{ background: "linear-gradient(120deg, #a51538 0%, #7a0f2a 100%)" }}
+          >
+            <motion.span
+              aria-hidden
+              initial={{ x: "-120%" }}
+              animate={{ x: "320%" }}
+              transition={{
+                duration: 1.4,
+                delay: 1,
+                repeat: Infinity,
+                repeatDelay: 3.5,
+                ease: "easeInOut",
+              }}
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1d9a3] text-[#7a0f2a]">
+              <BadgeCheck className="h-5 w-5" strokeWidth={2} />
+            </span>
+            <span className="text-[15px] font-semibold leading-tight">
+              Trusted by{" "}
+              <span className="text-[1.65rem] font-extrabold tabular-nums text-[#f1d9a3] [font-variant-numeric:lining-nums_tabular-nums]">
+                {TOTAL_CUSTOMERS}
+              </span>{" "}
+              customers across India
+            </span>
+          </motion.p>
 
-          <ul className="mt-4 grid gap-2 sm:grid-cols-3 wide:mt-auto wide:grid-cols-1">
-            {RETAIL.map(({ icon: Icon, title, text }, i) => (
+          <ul
+            aria-label="Customers by type"
+            className="mt-4 grid gap-2 sm:grid-cols-3 wide:mt-auto wide:grid-cols-1 wide:pt-3"
+          >
+            {CUSTOMER_SPLIT.map(({ icon: Icon, count, title, text }, i) => (
               <motion.li
                 key={title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, delay: 0.2 + i * 0.08, ease }}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-background/70 px-3.5 py-2.5 sm:flex-col sm:items-start wide:flex-row wide:items-center"
+                className="flex items-center gap-3 rounded-2xl border border-border bg-background/70 px-3.5 py-2.5 wide:py-2 sm:flex-col sm:items-start wide:flex-row wide:items-center"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold leading-tight">{title}</p>
                   <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{text}</p>
                 </div>
+                <span className="text-xl font-bold leading-none text-primary [font-variant-numeric:lining-nums_tabular-nums] sm:order-first wide:order-none">
+                  {count}
+                </span>
               </motion.li>
             ))}
           </ul>
