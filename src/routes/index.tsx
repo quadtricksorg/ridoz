@@ -29,6 +29,11 @@ import fabric768 from "@/assets/fabric-768.webp";
 import fabric1408 from "@/assets/fabric-1408.webp";
 
 import { IntroLoader } from "@/components/brand/intro-loader";
+import { lockBodyScroll } from "@/lib/scroll-lock";
+
+// In the main bundle (~3 KB gzipped) so it can open the moment the app starts. It owns
+// its open/closed state, so showing or closing it never re-renders this page.
+import { LaunchBanner } from "@/components/launch/uae-launch-banner";
 import { BrandLogo, BrandWordmark } from "@/components/brand/brand-logo";
 import { ProductShowcaseSlider } from "@/components/showcase/product-showcase-slider";
 import { TrioBoxShowcase } from "@/components/showcase/trio-box-showcase";
@@ -535,16 +540,13 @@ function Index() {
   // Fixed for the page's lifetime, so the entrance isn't cut short when the intro unmounts.
   const [intro] = useState(loading);
 
-  useEffect(() => {
-    document.body.style.overflow = loading ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [loading]);
+  // Page scroll stays locked while the intro plays (shared with the launch popup).
+  useEffect(() => (loading ? lockBodyScroll() : undefined), [loading]);
 
   return (
     <MotionConfig reducedMotion="user">
       {loading && <IntroLoader key="ridoz-intro" onComplete={() => setLoading(false)} />}
+      <LaunchBanner />
       <ScrollProgress />
       <Header intro={intro} />
       <main className="overflow-x-clip">

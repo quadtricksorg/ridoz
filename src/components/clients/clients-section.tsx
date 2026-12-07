@@ -210,18 +210,10 @@ export function ClientsSection({ partnerHref }: { partnerHref: string }) {
             className="relative mt-3 flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-2 text-white shadow-[0_14px_30px_-16px_rgba(120,20,45,0.9)]"
             style={{ background: "linear-gradient(120deg, #a51538 0%, #7a0f2a 100%)" }}
           >
-            <motion.span
+            {/* CSS animation (GPU-composited): no per-frame JavaScript, even off-screen */}
+            <span
               aria-hidden
-              initial={{ x: "-120%" }}
-              animate={{ x: "320%" }}
-              transition={{
-                duration: 1.4,
-                delay: 1,
-                repeat: Infinity,
-                repeatDelay: 3.5,
-                ease: "easeInOut",
-              }}
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              className="badge-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
             />
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1d9a3] text-[#7a0f2a]">
               <BadgeCheck className="h-5 w-5" strokeWidth={2} />
