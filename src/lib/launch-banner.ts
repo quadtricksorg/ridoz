@@ -10,9 +10,9 @@
  */
 
 /**
- * TESTING: 1 minute. For once a day, change to:  24 * 60 * 60 * 1000
+ * TESTING: 30 seconds. For once a day, change to:  24 * 60 * 60 * 1000
  */
-export const SHOW_AGAIN_AFTER_MS = 60 * 1000;
+export const SHOW_AGAIN_AFTER_MS = 30 * 1000;
 
 const KEY = "ridoz:uae-banner:last-shown";
 
