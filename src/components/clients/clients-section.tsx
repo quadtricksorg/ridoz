@@ -12,6 +12,7 @@ import {
   Wind,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
+import { CountUp } from "@/components/ui/count-up";
 
 /**
  * Clients — the premium client (Indian Navy, Kochi) and our local retail partners.
@@ -39,30 +40,30 @@ const DUTY_FEATURES = [
 ];
 
 /**
- * Customer counts — approximate, rounded down. TOTAL_CUSTOMERS should equal the
- * sum of the split below; update both together.
+ * Customer counts — approximate, rounded down (shown with a "+"). The headline
+ * total is derived from this split, so only these numbers need updating.
  */
-const TOTAL_CUSTOMERS = "125+";
 const CUSTOMER_SPLIT = [
   {
     icon: Store,
-    count: "65+",
+    count: 65,
     title: "Retail stores",
     text: "Innerwear stores & textile showrooms",
   },
   {
     icon: ShoppingBag,
-    count: "40+",
+    count: 40,
     title: "Local vendors",
     text: "Neighbourhood shops & stockists",
   },
   {
     icon: Truck,
-    count: "20+",
+    count: 20,
     title: "Wholesale partners",
     text: "Bulk supply, full size run XS to XXL",
   },
 ];
+const TOTAL_CUSTOMERS = CUSTOMER_SPLIT.reduce((sum, c) => sum + c.count, 0);
 
 /** Subtle wave lines for the navy card (pure SVG, no image request). */
 function Waves({ className = "" }: { className?: string }) {
@@ -220,9 +221,13 @@ export function ClientsSection({ partnerHref }: { partnerHref: string }) {
             </span>
             <span className="text-[15px] font-semibold leading-tight">
               Trusted by{" "}
-              <span className="text-[1.65rem] font-extrabold tabular-nums text-[#f1d9a3] [font-variant-numeric:lining-nums_tabular-nums]">
-                {TOTAL_CUSTOMERS}
-              </span>{" "}
+              <CountUp
+                to={TOTAL_CUSTOMERS}
+                suffix="+"
+                duration={2}
+                delay={0.3}
+                className="text-[1.65rem] font-extrabold tabular-nums text-[#f1d9a3] [font-variant-numeric:lining-nums_tabular-nums]"
+              />{" "}
               customers across India
             </span>
           </motion.p>
@@ -247,9 +252,12 @@ export function ClientsSection({ partnerHref }: { partnerHref: string }) {
                   <p className="text-sm font-semibold leading-tight">{title}</p>
                   <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">{text}</p>
                 </div>
-                <span className="text-xl font-bold leading-none text-primary [font-variant-numeric:lining-nums_tabular-nums] sm:order-first wide:order-none">
-                  {count}
-                </span>
+                <CountUp
+                  to={count}
+                  suffix="+"
+                  delay={0.4 + i * 0.08}
+                  className="text-xl font-bold leading-none text-primary [font-variant-numeric:lining-nums_tabular-nums] sm:order-first wide:order-none"
+                />
               </motion.li>
             ))}
           </ul>
