@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import logoRingOnly from "@/assets/logo-ring-only-640.webp";
 import logoStyleOnly from "@/assets/logo-style-only-640.webp";
 import { BrandWordmark } from "@/components/brand/brand-logo";
-import { markLaunchBannerShown, shouldShowLaunchBanner } from "@/lib/launch-banner";
+import { markLaunchBannerShown } from "@/lib/launch-banner";
 import { lockBodyScroll } from "@/lib/scroll-lock";
 
 /**
@@ -162,7 +162,9 @@ export default function UaeLaunchBanner({ onClosed }: { onClosed: () => void }) 
     <AnimatePresence onExitComplete={onClosed}>
       {open && (
         <div key="uae-banner" className="fixed inset-0 z-[110]">
-          {/* Blurred, tinted page behind — click/tap to close */}
+          {/* Tinted page behind — click/tap to close. A plain tint, not backdrop-blur:
+              blurring the whole viewport re-renders every frame the page behind moves
+              (hero slider, entrance animations) and its opacity fade, causing jank. */}
           <motion.div
             aria-hidden
             onClick={close}
@@ -170,7 +172,7 @@ export default function UaeLaunchBanner({ onClosed }: { onClosed: () => void }) 
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="absolute inset-0 bg-[#4a1222]/45 backdrop-blur-[5px]"
+            className="absolute inset-0 bg-[#2a0812]/60"
           />
 
           {isPhone ? (
@@ -322,16 +324,4 @@ export default function UaeLaunchBanner({ onClosed }: { onClosed: () => void }) 
       )}
     </AnimatePresence>
   );
-}
-
-/**
- * Mount point for the page: decides on the client (after hydration, so server and
- * first client render match) whether the popup is due, and owns its state.
- */
-export function LaunchBanner() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    if (shouldShowLaunchBanner()) setShow(true);
-  }, []);
-  return show ? <UaeLaunchBanner onClosed={() => setShow(false)} /> : null;
 }

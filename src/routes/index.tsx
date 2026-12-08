@@ -33,7 +33,7 @@ import { lockBodyScroll } from "@/lib/scroll-lock";
 
 // In the main bundle (~3 KB gzipped) so it can open the moment the app starts. It owns
 // its open/closed state, so showing or closing it never re-renders this page.
-import { LaunchBanner } from "@/components/launch/uae-launch-banner";
+import { LaunchBanner } from "@/components/launch/launch-banner-gate";
 import { BrandLogo, BrandWordmark } from "@/components/brand/brand-logo";
 import { ProductShowcaseSlider } from "@/components/showcase/product-showcase-slider";
 import { TrioBoxShowcase } from "@/components/showcase/trio-box-showcase";
@@ -546,7 +546,7 @@ function Index() {
   return (
     <MotionConfig reducedMotion="user">
       {loading && <IntroLoader key="ridoz-intro" onComplete={() => setLoading(false)} />}
-      <LaunchBanner />
+      <LaunchBanner ready={!loading} afterIntro={intro} />
       <ScrollProgress />
       <Header intro={intro} />
       <main className="overflow-x-clip">
