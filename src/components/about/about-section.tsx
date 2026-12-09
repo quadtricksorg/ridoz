@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Quote, Rocket, Shirt, Handshake, User } from "lucide-react";
 
-// Director's portrait, cropped to 4:5 (320×400, shown at most ~112px tall).
-import directorPhoto from "@/assets/about/director-faisal-c.webp";
+// Director's portrait, cropped to 4:5 (320×400, shown at most 160px tall).
+import directorPhoto from "@/assets/about/director-faisal-beeran.webp";
 
 /**
  * About us — the director's message and the company's journey, from a one-man
@@ -13,7 +13,7 @@ import directorPhoto from "@/assets/about/director-faisal-c.webp";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const DIRECTOR = {
-  name: "Faisal C",
+  name: "Faisal Beeran",
   title: "Director, RIDOZ",
 };
 
@@ -84,7 +84,7 @@ export function AboutSection() {
               height={400}
               loading="lazy"
               decoding="async"
-              className="h-24 w-[4.8rem] shrink-0 rounded-2xl border border-[#d9b46a]/50 object-cover sm:h-28 sm:w-[5.6rem]"
+              className="h-32 w-[6.4rem] shrink-0 rounded-2xl border border-[#d9b46a]/50 object-cover sm:h-40 sm:w-32 wide:h-28 wide:w-[5.6rem]"
             />
             <div className="min-w-0">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d9b46a]/60 bg-[#d9b46a]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f1d9a3]">
