@@ -76,7 +76,7 @@ export function AboutSection() {
             className="pointer-events-none absolute -bottom-8 -right-6 -z-10 h-40 w-40 rotate-180 text-[#d9b46a] opacity-[0.12]"
           />
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <img
               src={directorPhoto}
               alt={`${DIRECTOR.name}, ${DIRECTOR.title}`}
@@ -87,8 +87,8 @@ export function AboutSection() {
               className="h-32 w-[6.4rem] shrink-0 rounded-2xl border border-[#d9b46a]/50 object-cover sm:h-40 sm:w-32 wide:h-28 wide:w-[5.6rem]"
             />
             <div className="min-w-0">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d9b46a]/60 bg-[#d9b46a]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f1d9a3]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#f1d9a3]" />
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#d9b46a]/60 bg-[#d9b46a]/15 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.06em] text-[#f1d9a3] min-[360px]:text-[9px] min-[360px]:tracking-[0.1em] min-[400px]:tracking-[0.16em] sm:gap-1.5 sm:px-2.5 sm:text-[10px] sm:tracking-[0.22em]">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#f1d9a3]" />
                 Director's message
               </span>
               <h3
