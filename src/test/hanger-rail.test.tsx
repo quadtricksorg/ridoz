@@ -7,7 +7,7 @@ const selectedChip = () =>
   screen.getAllByRole("tab").find((t) => t.getAttribute("aria-selected") === "true");
 
 describe("Shop by collection hanger rail", () => {
-  it("has a webp image and a known category for every product, and no vests or tees", () => {
+  it("has a webp image and a known category for every product, and no tees", () => {
     const ids = new Set(RAIL_CATEGORIES.map((c) => c.id));
     expect(RAIL_PRODUCTS.length).toBeGreaterThanOrEqual(25);
     for (const p of RAIL_PRODUCTS) {
@@ -21,7 +21,7 @@ describe("Shop by collection hanger rail", () => {
     render(<NewArrivals />);
     expect(screen.getByRole("heading", { name: /shop by collection/i })).toBeInTheDocument();
     expect(screen.getAllByRole("tab")).toHaveLength(RAIL_CATEGORIES.length);
-    expect(screen.queryByRole("tab", { name: /vests/i })).toBeNull();
+    expect(screen.getByRole("tab", { name: /vests/i })).toBeInTheDocument();
     expect(selectedChip()).toHaveTextContent(RAIL_CATEGORIES[0]!.label);
     expect(screen.getByText(RAIL_PRODUCTS[0]!.name)).toBeInTheDocument();
   });

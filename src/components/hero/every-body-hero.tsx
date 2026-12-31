@@ -74,7 +74,7 @@ const SLIDES: Slide[] = [
     title: "Beauty comes in every body",
     wide: { src: womenWide1672, set: `${womenWide1120} 1120w, ${womenWide1672} 1672w` },
     tall: { src: womenTall941, set: `${womenTall640} 640w, ${womenTall941} 941w` },
-    edges: ["#e69c9c", "#e8afad"],
+    edges: ["#ebd9d4", "#e8d5cf"],
     hair: { wide: WOMEN_WIDE, tall: WOMEN_TALL },
   },
   {
@@ -83,7 +83,7 @@ const SLIDES: Slide[] = [
     title: "Comfort fits in every body",
     wide: { src: menWide1672, set: `${menWide1120} 1120w, ${menWide1672} 1672w` },
     tall: { src: menTall941, set: `${menTall640} 640w, ${menTall941} 941w` },
-    edges: ["#f2aaab", "#eeb1b1"],
+    edges: ["#f4e4e0", "#ebd8d3"],
   },
 ];
 
@@ -317,7 +317,7 @@ export function EveryBodyHero({ intro = false }: { intro?: boolean }) {
       id="drop"
       aria-roledescription="carousel"
       aria-label="RIDOZ — innerwear for every body"
-      className={`relative h-[100svh] min-h-[520px] overflow-hidden bg-[#f3bbbd] [touch-action:pan-y] ${intro ? "hero-intro" : ""}`}
+      className={`relative h-[100svh] min-h-[520px] overflow-hidden bg-[#efdfdb] [touch-action:pan-y] ${intro ? "hero-intro" : ""}`}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => (swipe.current = null)}

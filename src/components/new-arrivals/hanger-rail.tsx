@@ -223,7 +223,7 @@ function measureClipAnchor(img: HTMLImageElement, kind: ClipKind): ClipAnchor | 
 const runWhenIdle = (fn: () => void) =>
   typeof window !== "undefined" && "requestIdleCallback" in window
     ? window.requestIdleCallback(fn, { timeout: 600 })
-    : window.setTimeout(fn, 60);
+    : setTimeout(fn, 60);
 
 /** Clip anchor for a garment photo, measured once after the photo has loaded. */
 function useClipAnchor(src: string, kind: ClipKind) {
