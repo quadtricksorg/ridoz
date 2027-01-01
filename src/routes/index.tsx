@@ -504,7 +504,7 @@ function Footer() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl px-5">
-        <p className="border-t border-border py-5 text-center text-xs text-muted-foreground sm:text-sm">© 2026 RIDOZ Style Innerwears. All rights reserved.</p>
+        <p className="border-t border-border py-5 text-center text-xs text-muted-foreground sm:text-sm">© 2027 RIDOZ Style Innerwears. All rights reserved.</p>
       </div>
     </footer>
   );
